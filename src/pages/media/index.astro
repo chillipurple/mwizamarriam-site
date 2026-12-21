@@ -1,0 +1,36 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import YouTube from '../../components/YouTube.astro';
+import Explore from '../../components/Explore.astro';
+import bbc from '../../assets/bbc-death-in-dubai.jpg';
+import artv from '../../assets/ar-tv.jpg';
+---
+<Base title="Mwiza in the Media" description="Mwiza Marriam in the media: the BBC Eye investigation Death in Dubai, and her interview with Ankole Reality TV Uganda on the rights of Ugandans working in Pakistan." ogImage={bbc}>
+  <PageHead kicker="Media" title="Mwiza in the media" />
+  <section class="wrap section stack">
+    <div class="split">
+      <YouTube id="OboT09uRw6M" title="Death in Dubai - BBC Eye investigation" poster={bbc} />
+      <div class="text">
+        <p class="kicker">BBC World Service, 2025</p>
+        <h2><i>Death in Dubai</i></h2>
+        <p>A woman falls from a tower block. It's caught on camera and the clip goes viral. Within hours, Mona Kizz's name is trending worldwide. In death, the beautiful 23-year-old Ugandan is accused of being a #DubaiPortaPotty. With over 450 million views on TikTok, the hashtag leads to parodies and speculative exposés of women suspected of being paid by men to be their human toilet.</p>
+        <p>This BBC Eye investigation for the BBC World Service reveals that behind the online rumours lies an even darker reality.</p>
+        <p>For over two years, investigative journalist Runako Celina has been uncovering what really happened to Mona Kizz - whose real name is Monic Karungi. She delves into a sinister world behind the glitz and glamour of Dubai, where nothing is as it seems.</p>
+      </div>
+    </div>
+    <div class="split flip" style="margin-top:40px">
+      <figure class="photo" style="margin:0"><Picture src={artv} alt="Mwiza Marriam being interviewed on The Ankole Icon, Ankole Reality TV Uganda" formats={['avif', 'webp']} widths={[400, artv.width]} sizes="(max-width:860px) 100vw, 480px" /></figure>
+      <div class="text">
+        <p class="kicker">Ankole Reality TV Uganda</p>
+        <h2>Rights violations against Ugandans in Pakistan</h2>
+        <p>Mwiza speaks to Ankole Reality TV Uganda and exposes the violation of rights faced by Ugandans in Pakistan. She highlights the illegal practice of confiscating personal phones and travel documents, explaining why her campaign fights to protect these essential private belongings and personal freedoms.</p>
+      </div>
+    </div>
+  </section>
+  <Explore label="Media enquiries" href="/contact/">
+    <h2>Interviews and comment</h2>
+    <p>Journalists and producers can reach Mwiza through the contact page.</p>
+  </Explore>
+</Base>

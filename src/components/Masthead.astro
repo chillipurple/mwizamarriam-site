@@ -1,0 +1,20 @@
+---
+import site from '../data/site.json';
+interface Props { pathname: string }
+const { pathname } = Astro.props;
+---
+<header class="mast" data-menu="closed"><div class="wrap">
+  <a class="brand" href="/" aria-label="Mwiza Marriam, home"><img src="/brand/logo-orange.png" alt="" width="300" height="154" /></a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  <nav class="nav" id="main-nav" aria-label="Main">
+    <ul>{site.nav.map((i) => <li><a href={i.href} title={i.title} aria-current={pathname.startsWith(i.href) ? 'page' : undefined}>{i.label}</a></li>)}</ul>
+  </nav>
+</div></header>
+<script>
+  /* Phone menu: a real button (heard as "Menu, button, collapsed"); Esc closes it and returns focus. */
+  const mast = document.querySelector<HTMLElement>('header.mast');
+  const mb = mast?.querySelector<HTMLButtonElement>('.menu');
+  const setMenu = (open: boolean) => { if (!mast || !mb) return; mast.dataset.menu = open ? 'open' : 'closed'; mb.setAttribute('aria-expanded', String(open)); };
+  mb?.addEventListener('click', () => setMenu(mast!.dataset.menu !== 'open'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mast?.dataset.menu === 'open') { setMenu(false); mb?.focus(); } });
+</script>

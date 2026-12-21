@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import site from '../../data/site.json';
+const mapQ = encodeURIComponent('Kampala Plaza Building, Kampala Road, Kampala, Uganda');
+---
+<Base title="Contact Mwiza Marriam" description="Contact Mwiza Marriam about collaboration, research, media enquiries or programme partnerships on trafficking prevention, survivor advocacy and safe migration.">
+  <PageHead kicker="Contact" title="Get in touch" />
+  <section class="wrap section">
+    <div class="contact-grid">
+      <div class="stack">
+        <p class="lede">We work at the intersection of human trafficking prevention, survivor advocacy, and education. If you're reaching out to explore collaboration, research, media enquiries, or programme partnerships, you're in the right place.</p>
+        <p>We also welcome messages from organisations, educators, researchers, and advocates who share our focus on safe migration, digital safety, and protecting women and girls from exploitation.</p>
+        <p class="note">Please note: Mwiza is not an emergency response service. If you or someone else is in immediate danger, contact local emergency services or a trusted support organisation in your area.</p>
+        <ContactForm />
+      </div>
+      <aside class="panel find">
+        <h2>Find us</h2>
+        <p><b>Phone / WhatsApp</b><br /><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>
+        <p><b>Email</b><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <address><b>Office</b><br />{site.address.map((l) => <>{l}<br /></>)}</address>
+        <p><a href={`https://www.google.com/maps/search/?api=1&query=${mapQ}`} rel="noopener">Open in Google Maps</a></p>
+      </aside>
+    </div>
+  </section>
+</Base>

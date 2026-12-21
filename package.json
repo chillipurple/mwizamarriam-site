@@ -1,0 +1,16 @@
+{
+  "name": "mwizamarriam-site",
+  "private": true,
+  "version": "0.1.0",
+  "description": "mwizamarriam.com, static Astro build on the Hope Education Project site's pattern. Content carried over from the WordPress site; see CHANGES.md for every wording change awaiting approval.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.4",
+    "@fontsource-variable/inter": "*",
+    "@fontsource-variable/playfair-display": "*",
+    "astro": "7.3.5",
+    "sharp": "0.35.5"
+  }
+}

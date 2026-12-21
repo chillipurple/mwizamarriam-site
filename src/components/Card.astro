@@ -1,0 +1,9 @@
+---
+import { Picture } from 'astro:assets';
+interface Props { href: string; src: ImageMetadata; alt?: string; title: string; kicker?: string }
+const { href, src, alt = '', title, kicker } = Astro.props;
+---
+<a class="card" href={href}>
+  <Picture src={src} alt={alt} formats={['avif', 'webp']} widths={[400, 700].filter((w) => w <= src.width)} sizes="(max-width:640px) 100vw, 540px" />
+  <div class="t">{kicker && <p class="kicker">{kicker}</p>}<h3>{title}</h3><div class="card-text"><slot /></div></div>
+</a>

@@ -1,0 +1,16 @@
+{
+  "name": "Mwiza Marriam",
+  "tagline": "Ugandan anti-trafficking activist and founder of Overseas Workers Voice Uganda",
+  "email": "mwizamarriam8@gmail.com",
+  "phone": "+256 784 374298",
+  "address": ["Plot 77A, Kampala Plaza Building", "2nd floor, Room No. SFO4", "Kampala Road", "16308 Kampala", "Uganda"],
+  "nav": [
+    { "label": "About", "href": "/about-mwiza/" },
+    { "label": "OWVU", "href": "/overseas-workers-voices-uganda/", "title": "Overseas Workers Voice Uganda" },
+    { "label": "Hope Education Project", "href": "/hope-education-project/" },
+    { "label": "Updates", "href": "/updates/" },
+    { "label": "Media", "href": "/media/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+  "web3formsKey": "REPLACE-WITH-MWIZA-WEB3FORMS-KEY"
+}

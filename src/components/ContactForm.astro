@@ -1,0 +1,48 @@
+---
+/**
+ * Contact form, sent through Web3Forms as on the HEP site. The access key is public by design; it must be Mwiza's own
+ * (set in src/data/site.json) and limited to mwizamarriam.com in the Web3Forms dashboard. Without JavaScript the form
+ * posts to Web3Forms directly; with it, the visitor stays on the page and sees a confirmation.
+ */
+import site from '../data/site.json';
+---
+<form class="form contact-form" action="https://api.web3forms.com/submit" method="post">
+  <input type="hidden" name="access_key" value={site.web3formsKey} />
+  <input type="hidden" name="from_name" value="mwizamarriam.com" />
+  <div class="two">
+    <label>First name<input type="text" name="first_name" autocomplete="given-name" /></label>
+    <label>Last name<input type="text" name="last_name" autocomplete="family-name" /></label>
+  </div>
+  <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+  <p class="field-error">Please enter a valid email address, like name@example.com.</p>
+  <label>Organisation<input type="text" name="organisation" autocomplete="organization" /></label>
+  <label>Subject<select name="subject"><option>Collaboration</option><option>Research</option><option>Media enquiry</option><option>Programme partnership</option><option>Something else</option></select></label>
+  <label>Message<textarea name="message" required></textarea></label>
+  <p class="field-error">Please write your message.</p>
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <button class="btn btn-orange" type="submit">Send message</button>
+  <p class="form-note">Your details are used only to reply to you.</p>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+<script>
+  const f = document.querySelector<HTMLFormElement>('.contact-form');
+  if (f) {
+    const status = f.querySelector<HTMLElement>('.form-status')!;
+    const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f).entries()) as Record<string, string>;
+      d.name = `${d.first_name || ''} ${d.last_name || ''}`.trim() || d.email;
+      d.subject = `Website enquiry: ${d.subject}`;
+      btn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending…';
+      try {
+        const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 20000);
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d), signal: ctl.signal }).finally(() => clearTimeout(timer));
+        const j = await r.json();
+        if (j.success) { f.reset(); status.className = 'form-status ok'; status.textContent = 'Thank you. Your message has been sent.'; }
+        else throw new Error(j.message || 'failed');
+      } catch (_) { status.className = 'form-status err'; status.textContent = 'Sorry, that did not send. Please try again, or use the email address on this page.'; }
+      btn.disabled = false;
+    });
+  }
+</script>

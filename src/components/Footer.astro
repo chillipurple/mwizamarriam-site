@@ -1,0 +1,14 @@
+---
+import site from '../data/site.json';
+const year = new Date().getUTCFullYear();
+---
+<footer class="foot"><div class="wrap">
+  <a class="brand" href="/" aria-label="Mwiza Marriam, home"><img src="/brand/logo-orange.png" alt="" width="300" height="154" loading="lazy" /></a>
+  <div class="cols">
+    <div><h2>Contact</h2><ul><li><a href={`mailto:${site.email}`}>{site.email}</a></li><li>Phone / WhatsApp: <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li></ul></div>
+    <div><h2>Office</h2><address style="font-style:normal">{site.address.map((l) => <>{l}<br /></>)}</address></div>
+    <div><h2>Site</h2><ul>{[{ label: 'Home', href: '/' }, ...site.nav].map((i) => <li><a href={i.href}>{i.title ?? i.label}</a></li>)}</ul></div>
+    <div><h2>Work with</h2><ul><li><a href="https://www.overseasworkersvoice.org/" rel="noopener">Overseas Workers Voice Uganda</a></li><li><a href="https://hopeeducationproject.org/" rel="noopener">Hope Education Project</a></li></ul></div>
+  </div>
+  <p class="small">© {year} Mwiza Marriam. Mwiza is not an emergency response service. If you or someone else is in immediate danger, contact local emergency services.</p>
+</div></footer>

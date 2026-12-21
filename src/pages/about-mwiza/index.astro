@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Split from '../../components/Split.astro';
+import Explore from '../../components/Explore.astro';
+import portrait from '../../assets/mwiza-portrait.jpg';
+import sofa from '../../assets/mwiza-sofa.jpg';
+import dsu from '../../assets/dsu-swearing-in.jpg';
+---
+<Base title="About Mwiza Marriam | Anti-Trafficking Activist & Founder" description="From survivor to Obama Foundation Leader - Mwiza Marriam fights human trafficking and champions migrant worker rights through Overseas Workers Voice Uganda." ogImage={portrait} ogType="article">
+  <PageHead kicker="About" title="About Mwiza Marriam" />
+  <article class="wrap section stack">
+    <Split src={portrait} alt="Mwiza Marriam, founder of Overseas Workers Voice Uganda" loading="eager">
+      <p class="lede">Mwiza Marriam is a Ugandan anti-human trafficking activist and the Executive Director of <a href="https://www.overseasworkersvoice.org/" rel="noopener">Overseas Workers Voice Uganda</a>, a leading grassroots organisation dedicated to combating human trafficking and defending the rights of migrant workers.</p>
+      <p>Her journey into activism is rooted in personal experience. At the age of 17, Mwiza faced family rejection that pushed her into forced domestic labour. For three years, she endured exploitation, trauma, and unpaid work, eventually dropping out of school with nowhere to turn. Rather than allowing these experiences to break her, Mwiza transformed her pain into purpose, committing her life to protecting others from similar abuse.</p>
+    </Split>
+
+    <div class="read stack" style="margin-top:24px">
+      <h2>From one case to a movement</h2>
+      <p>In 2018, Mwiza's activism took a decisive turn when she intervened in the case of a Ugandan girl trafficked to Jordan who was at risk of organ harvesting. Using her own resources, Mwiza coordinated the survivor's return to Uganda within three months. The survivor's testimony exposed the harsh realities of migrant worker exploitation and inspired Mwiza to formalise her advocacy.</p>
+      <p>In 2019, she founded and registered <a href="/overseas-workers-voices-uganda/">Overseas Workers Voice Uganda</a>, focusing on human trafficking, migrant worker abuse, and cross-border exploitation. That same year, Mwiza led advocacy efforts in the high-profile case of <a href="https://www.youtube.com/watch?v=_2K0ieJLa-k" rel="noopener">Christine Nambereke</a>, a Ugandan mother of seven who was trafficked to Oman and later murdered by poisoning. The case drew national and international attention, involved senior government officials, and resulted in the arrest and prosecution of the perpetrator. It remains one of Uganda's most significant human trafficking cases and established Mwiza as a leading voice in the fight against trafficking.</p>
+      <p>Between 2021 and 2023, Mwiza handled multiple complex cases involving organ trafficking, murder, land grabbing, and violent gender-based crimes. One of her most notable achievements was securing justice for a 16-year-old girl whose hand was amputated by a man who attempted to sexually assault her. Despite efforts by authorities to downplay the crime, Mwiza challenged institutional failures and pursued the case to its conclusion. In 2022, the perpetrator was sentenced to 15 years in prison and ordered to pay UGX 50 million in compensation.</p>
+    </div>
+
+    <Split src={sofa} alt="Mwiza Marriam seated, in a red cardigan" flip>
+      <h2>Recognition</h2>
+      <p>In recognition of her leadership and impact, Mwiza was selected as an <a href="https://www.obama.org/programs/leaders/africa/2022/marriam-mwiza/" rel="noopener">Obama Foundation Leader</a> in Africa in 2022, where she undertook advanced leadership training focused on social justice and systemic change.</p>
+      <p>In 2023, she successfully defended an 80-year-old woman facing illegal eviction by land grabbers, reinforcing her commitment to protecting the elderly and marginalised communities.</p>
+      <p>Mwiza's work has continued to gain international attention. In 2025, she featured as a contributor in the BBC documentary <a href="https://www.bbc.co.uk/iplayer/episode/n12t256jg/eye-investigations-death-in-dubai" rel="noopener"><i>Death in Dubai</i></a>, where she helped expose the realities of sex trafficking and migrant worker abuse in the Middle East.</p>
+    </Split>
+
+    <div class="split" style="margin-top:24px;align-items:start">
+      <div class="stack">
+        <h2>Education</h2>
+        <p>After Senior Four, Mwiza spent 15 years away from formal education. She returned to school in 2025.</p>
+        <ol class="timeline">
+          <li><span class="yr">2010</span><b>O Level</b>Global Harvest Secondary School</li>
+          <li class="gap"><span class="yr">2010-2025</span>15 years away from formal education</li>
+          <li><span class="yr">2025</span><b>A Level</b>Luzira Secondary School</li>
+          <li><span class="yr">2026</span><b>Bachelor's Degree in International Relations and Diplomatic Studies</b>Cavendish University Uganda (in progress)</li>
+          <li><span class="yr">2026</span><b>Advanced Executive Certificate in Foreign Policy Analysis</b>Lincoln Institute of Diplomacy and International Relations, Pass with Honours</li>
+        </ol>
+      </div>
+      <div class="stack">
+        <h2>Leadership</h2>
+        <figure style="margin:0"><img src={dsu.src} width={dsu.width} height={dsu.height} alt="Mwiza Marriam at her swearing-in as President of the Diplomatic Students Union, Cavendish University Uganda" style="border-radius:var(--radius)" loading="lazy" /></figure>
+        <ul class="timeline">
+          <li><span class="yr">2026-2027</span><b>President, Diplomatic Students Union</b>Cavendish University Uganda</li>
+          <li><span class="yr">2022</span><b>Obama Foundation Leader</b>Leaders Africa</li>
+          <li><span class="yr">2019</span><b>Founder and Executive Director</b>Overseas Workers Voice Uganda</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="read stack">
+      <p>Today, Mwiza Marriam is widely recognised for her courage, integrity, and relentless pursuit of justice. Through Overseas Workers Voice Uganda, she continues to advocate for survivors, challenge trafficking networks, and amplify the voices of those silenced by exploitation.</p>
+    </div>
+  </article>
+  <Explore label="Overseas Workers Voice Uganda" href="/overseas-workers-voices-uganda/">
+    <h2>Explore her work</h2>
+    <p>How OWVU supports Ugandan migrant workers facing exploitation abroad.</p>
+  </Explore>
+</Base>

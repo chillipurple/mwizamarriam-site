@@ -1,0 +1,11 @@
+---
+/** Photograph beside text. `flip` puts the photograph on the right; `logo` shows a logo uncropped on its own. */
+import { Picture } from 'astro:assets';
+interface Props { src: ImageMetadata; alt?: string; flip?: boolean; logo?: boolean; caption?: string; href?: string; loading?: 'lazy' | 'eager' }
+const { src, alt = '', flip = false, logo = false, caption, href, loading = 'lazy' } = Astro.props;
+const widths = [400, 700, 1000].filter((w) => w <= src.width).concat(src.width < 1000 ? [src.width] : []);
+---
+<div class={`split${flip ? ' flip' : ''}`}>
+  <figure class={`photo${logo ? ' logo' : ''}`} style="margin:0">{href ? <a href={href} rel="noopener"><Picture src={src} alt={alt} formats={['avif', 'webp']} widths={widths} sizes="(max-width:860px) 100vw, 480px" loading={loading} /></a> : <Picture src={src} alt={alt} formats={['avif', 'webp']} widths={widths} sizes="(max-width:860px) 100vw, 480px" loading={loading} />}{caption && <figcaption>{caption}</figcaption>}</figure>
+  <div class="text"><slot /></div>
+</div>

@@ -1,0 +1,26 @@
+---
+/** Click-to-load YouTube: nothing is requested from YouTube until the visitor presses play (youtube-nocookie.com). */
+import { Picture } from 'astro:assets';
+interface Props { id: string; title: string; poster: ImageMetadata }
+const { id, title, poster } = Astro.props;
+---
+<div class="video" data-yt={id}>
+  <div class="frame">
+    <Picture src={poster} alt="" formats={['avif', 'webp']} widths={[400, poster.width]} sizes="(max-width:860px) 100vw, 640px" />
+    <button class="play" type="button" aria-label={`Play video: ${title}`}>Play</button>
+  </div>
+  <p class="meta"><a href={`https://www.youtube.com/watch?v=${id}`} rel="noopener">{title}</a> · on YouTube</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.video[data-yt]').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('button.play');
+    btn?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
+      iframe.title = btn.getAttribute('aria-label') || 'Video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.setAttribute('allowfullscreen', '');
+      box.querySelector('.frame')!.replaceChildren(iframe);
+    }, { once: true });
+  });
+</script>

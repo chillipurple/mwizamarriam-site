@@ -1,0 +1,6 @@
+---
+/** The closing box on every page: one clear way on (HEP layout standard, principle 6). */
+interface Props { label: string; href: string }
+const { label, href } = Astro.props;
+---
+<section class="wrap section" style="padding-top:0"><div class="explore"><slot /><a class="btn btn-orange" href={href}>{label}</a></div></section>

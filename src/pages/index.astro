@@ -1,0 +1,81 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Split from '../components/Split.astro';
+import Card from '../components/Card.astro';
+import Explore from '../components/Explore.astro';
+import hero from '../assets/mwiza-blue-suit.jpg';
+import speaking from '../assets/mwiza-speaking.jpg';
+import classroom from '../assets/hep-classroom.jpg';
+import press from '../assets/mwiza-press.jpg';
+const updates = (await getCollection('updates', (u) => !u.data.draft && !!u.data.image)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+---
+<Base title="Mwiza Marriam | Ugandan Anti-Trafficking Activist" description="Ugandan anti-trafficking activist and founder of Overseas Workers Voice Uganda, championing justice for exploited migrant workers and safer migration." ogImage={hero}>
+  <section class="hero"><div class="wrap">
+    <div class="text">
+      <p class="kicker">Mwiza Marriam</p>
+      <h1>Taking on <span>trafficking</span></h1>
+      <p class="lede">Mwiza Marriam works with migrant workers and communities to expose exploitation and prevent trafficking before it happens.</p>
+      <div class="actions"><a class="btn btn-orange" href="/about-mwiza/">Read her story</a><a class="btn btn-line" href="/contact/">Get in touch</a></div>
+    </div>
+    <div class="photo"><Picture src={hero} alt="Mwiza Marriam in a blue suit" formats={['avif', 'webp']} widths={[480, 800, hero.width]} sizes="(max-width:860px) 100vw, 540px" loading="eager" fetchpriority="high" /></div>
+  </div></section>
+
+  <section class="creds" aria-label="Recognition"><div class="wrap section" style="padding-block:36px 44px">
+    <ul>
+      <li><b>Uganda's first trafficking conviction</b><span>Drove landmark cases for exploited migrant workers</span></li>
+      <li><b>Obama Foundation Leader</b><span>Leaders Africa, 2022</span></li>
+      <li><b>BBC <i>Death in Dubai</i></b><span>Contributor, BBC Eye investigation, 2025</span></li>
+      <li><b>President, Diplomatic Students Union</b><span>Cavendish University Uganda, 2026-2027</span></li>
+    </ul>
+  </div></section>
+
+  <section class="wrap section">
+    <Split src={speaking} alt="Mwiza Marriam speaking at a conference on human trafficking">
+      <p class="kicker">About Mwiza</p>
+      <h2>Mwiza Marriam is a Ugandan anti-human trafficking activist and founder of Overseas Workers Voice Uganda.</h2>
+      <p>She leads frontline advocacy for migrant workers, champions justice for exploited domestic workers in the Middle East, and has driven landmark cases - including Uganda's first trafficking conviction. Recognised by the <strong>Obama Foundation</strong> and featured in the <strong>BBC's <i>Death in Dubai</i></strong>, Mwiza is a leading voice demanding accountability, safer migration, and dignity for every worker.</p>
+      <div class="actions"><a class="btn btn-line" href="/about-mwiza/">About Mwiza</a></div>
+    </Split>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="quotes">
+      <blockquote class="quote"><p>Marriam is an unsung hero who has helped many girls out of slavery. She does it at the risk of her own life since it is a hard job to dare traffickers.</p><footer><b>William Mpaata Otako</b>Executive Director, End Child Trafficking Uganda</footer></blockquote>
+      <blockquote class="quote"><p>She helped me bring back my daughter Joyce Nanyonjo who had been trafficked to Oman. I had given up and all I was waiting for was a death announcement.</p><footer><b>Norah Nakalyoowa Mpaata Otako</b>Mother of a returned survivor</footer></blockquote>
+    </div>
+  </section>
+
+  <section class="pull section"><div class="wrap">
+    <blockquote><p>“These girls are not criminals or victims of bad choices. They are victims of deception, poverty, and silence. If we don't talk honestly about unsafe migration, more families will keep burying daughters they sent abroad for a better life.”</p><footer>Mwiza Marriam</footer></blockquote>
+  </div></section>
+
+  <section class="wrap section stack">
+    <p class="kicker">Stopping trafficking before it starts</p>
+    <h2>Prevention is not theory. It's practice.</h2>
+    <p class="lede read">Through Overseas Workers Voice Uganda, Mwiza supports migrant workers facing exploitation abroad. Her future collaboration with the Hope Education Project extends this work upstream, focusing on education and prevention to stop trafficking before it begins.</p>
+    <div class="cards" style="margin-top:16px">
+      <Card href="/overseas-workers-voices-uganda/" src={press} alt="Mwiza Marriam speaking to television cameras" kicker="Advocacy" title="Overseas Workers Voice Uganda">
+        <p>A non-profit founded by Mwiza to protect the rights and welfare of Ugandan migrant workers: preventing trafficking, promoting safe migration and advocating for policies that uphold their dignity.</p>
+      </Card>
+      <Card href="/hope-education-project/" src={classroom} alt="A Hope Education Project facilitator teaching a junior high school class in Tamale, Ghana" kicker="Prevention" title="Hope Education Project, Uganda">
+        <p>An education-led anti-trafficking initiative being established by Mwiza Marriam in partnership with Angus Thomas, adapting HEP's school programmes from Ghana to the Ugandan context.</p>
+      </Card>
+    </div>
+  </section>
+
+  {updates.length > 0 && (
+  <section class="wrap section stack" style="padding-top:0">
+    <p class="kicker">Updates</p>
+    <h2>Latest</h2>
+    <div class={updates.length >= 3 ? 'cards cols-3' : 'cards'}>
+      {updates.map((u) => u.data.image && <Card href={`/updates/#${u.id}`} src={u.data.image} alt={u.data.imageAlt} kicker={u.data.dateLabel ?? u.data.date.getUTCFullYear().toString()} title={u.data.title}><p>{u.data.summary}</p></Card>)}
+    </div>
+  </section>)}
+
+  <Explore label="Explore the work" href="/about-mwiza/">
+    <h2>Grounded in real cases and real risk</h2>
+    <p>Mwiza's work confronts trafficking at both the point of exploitation and its source. It is ongoing, shifting from response to prevention through education, partnership, and community-led action.</p>
+  </Explore>
+</Base>

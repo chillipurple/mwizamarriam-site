@@ -1,0 +1,15 @@
+# Old WordPress addresses (Cloudflare Pages). Every page keeps its address; only these move.
+/blog/                          /updates/  301
+/blog                           /updates/  301
+/2025/12/08/hello-world/        /updates/  301
+/2025/12/08/hello-world         /updates/  301
+/2025/12/11/press/              /media/    301
+/2025/12/11/press               /media/    301
+/2025/12/                       /updates/  301
+/2025/12                        /updates/  301
+/2025/                          /updates/  301
+/category/*                     /updates/  301
+/feed/                          /updates/  301
+/comments/feed/                 /          301
+/wp-admin/*                     /          301
+/wp-login.php                   /          301

@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Split from '../../components/Split.astro';
+import Explore from '../../components/Explore.astro';
+import logo from '../../assets/hep-logo.png';
+import handout from '../../assets/hep-handout.jpg';
+import classroom from '../../assets/hep-classroom.jpg';
+---
+<Base title="Hope Education Project | human trafficking education" description="The Hope Education Project is a human trafficking education and awareness program for schools and communities." ogImage={classroom}>
+  <PageHead kicker="Prevention" title="Hope Education Project" />
+  <article class="wrap section stack">
+    <Split src={logo} alt="Hope Education Project logo" logo href="https://hopeeducationproject.org/" loading="eager">
+      <p class="lede">The <a href="https://hopeeducationproject.org/" rel="noopener">Hope Education Project</a> is a survivor-led anti-trafficking organisation working with schools and communities across Northern Ghana.</p>
+      <p>Our mission is to disrupt trafficking and exploitation by equipping children, young people, and community leaders with practical education on trafficking risks, safe migration, digital safety, and safeguarding practices that protect families and reduce vulnerability.</p>
+    </Split>
+    <Split src={classroom} alt="A Hope Education Project facilitator delivering anti-trafficking education to JHS1 pupils at St. Paul's junior high school, Tamale, Ghana" flip>
+      <h2>Education built for real risk</h2>
+      <p>HEP delivers structured, age-appropriate education in junior high schools and community settings, using stories, role play, discussion, and illustrated learning materials designed for low-literacy environments. The programme focuses on real-world risk, helping young people recognise grooming, false job offers, unsafe migration pathways, and online exploitation. A core element of the work is strengthening trusted-adult networks so children know who to turn to early, before harm occurs.</p>
+    </Split>
+    <div class="read stack" style="margin-top:16px">
+      <p>HEP's approach is grounded in lived experience and close collaboration with local educators and community leaders. The organisation works alongside partners to complement wider child protection and migration advocacy efforts, linking prevention in Ghana with broader regional work on exploitation and unsafe migration. By keeping the model low-cost, practical, and culturally grounded, HEP is able to reach high-risk communities and scale impact without relying on complex infrastructure.</p>
+      <p>You can read more about the Hope Education Project human trafficking and digital safety program <a href="https://hopeeducationproject.org/pilot-project/" rel="noopener">here</a>.</p>
+    </div>
+    <Split src={handout} alt="A young student reads the Hope Education Project Schools handout containing cartoons, stories and word games from the human trafficking education program">
+      <p class="kicker">Next: Uganda</p>
+      <h2>A schools pilot in Uganda</h2>
+      <p>Looking ahead, Hope Education Project plans to adapt and pilot its schools-based prevention model in Uganda, working in partnership with <a href="/about-mwiza/">Mwiza Marriam</a> and <a href="/overseas-workers-voices-uganda/">Overseas Workers Voice Uganda</a>. This pilot will build on Mwiza's frontline experience supporting trafficked and exploited Ugandan women, particularly those affected by unsafe labour migration to the Middle East.</p>
+      <p>Alongside human trafficking education, the programme will include age-appropriate digital safety training, reflecting the growing role of online grooming, recruitment, and misinformation in exploitation pathways. A light-touch research and learning component will be embedded in the pilot to test, adapt, and improve the programme, ensuring future iterations are evidence-informed, context-specific, and shaped by what works in Ugandan school settings.</p>
+    </Split>
+  </article>
+  <Explore label="Get in touch" href="/contact/">
+    <h2>Work with Mwiza</h2>
+    <p>Schools, educators, researchers and partners interested in the Uganda pilot are welcome to make contact.</p>
+  </Explore>
+</Base>

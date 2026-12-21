@@ -1,0 +1,28 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Explore from '../../components/Explore.astro';
+const items = (await getCollection('updates', (u) => !u.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const rendered = await Promise.all(items.map(async (u) => ({ u, Content: (await render(u)).Content })));
+---
+<Base title="Updates" description="Milestones from Mwiza Marriam's work, study and leadership: returning to education, the Diplomatic Students Union at Cavendish University Uganda, and more.">
+  <PageHead kicker="Updates" title="News from Mwiza" />
+  <section class="wrap section">
+    <ol class="updates">
+      {rendered.map(({ u, Content }) => (
+        <li class={u.data.image ? 'update' : 'update no-photo'} id={u.id}>
+          {u.data.image && <div class="photo"><Picture src={u.data.image} alt={u.data.imageAlt} formats={['avif', 'webp']} widths={[400, 700].filter((w) => w <= u.data.image!.width)} sizes="(max-width:760px) 100vw, 380px" /></div>}
+          <div class="text">
+            <p class="kicker"><time datetime={u.data.date.toISOString().slice(0, 10)}>{u.data.dateLabel ?? u.data.date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p>
+            <h2>{u.data.title}</h2>
+            <Content />
+            {u.data.source && <p class="meta">Source: <a href={u.data.source.href} rel="noopener">{u.data.source.label}</a></p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <Explore label="About Mwiza" href="/about-mwiza/"><h2>The full story</h2><p>From forced domestic labour at 17 to Obama Foundation Leader.</p></Explore>
+</Base>

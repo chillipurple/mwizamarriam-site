@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Split from '../../components/Split.astro';
+import Explore from '../../components/Explore.astro';
+import logo from '../../assets/owvu-logo.png';
+import press from '../../assets/mwiza-press.jpg';
+---
+<Base title="Overseas Workers Voice Uganda" description="Overseas Workers Voice Uganda (OWVU), founded by Mwiza Marriam, protects Ugandan migrant workers from exploitation, abuse and trafficking." ogImage={press}>
+  <PageHead kicker="Advocacy" title="Overseas Workers Voice Uganda" />
+  <article class="wrap section stack">
+    <Split src={logo} alt="Overseas Workers Voice Uganda logo" logo href="https://www.overseasworkersvoice.org/" loading="eager">
+      <p class="lede"><strong>Overseas Workers Voice Uganda (OWVU)</strong> is a frontline organisation working to protect Ugandan migrant workers from exploitation, abuse, and trafficking.</p>
+      <p>Founded by anti-human trafficking activist <a href="/about-mwiza/">Mwiza Marriam</a>, the organisation was established in response to the severe realities faced by Ugandans working abroad, particularly domestic workers in the Middle East. OWVU exists to ensure migrant workers are treated with dignity, fairness, and respect, not as disposable labour.</p>
+    </Split>
+    <Split src={press} alt="Mwiza Marriam speaking to television cameras" flip>
+      <h2>Support where systems fail</h2>
+      <p>Under Mwiza's leadership, OWVU provides direct support to migrant workers facing abuse through advocacy, legal assistance, and repatriation support. The organisation works with affected individuals and families, engages authorities and international partners, and pushes for accountability where systems fail. Its work is grounded in real cases involving unpaid wages, violence, coercion, and trafficking, with survivor safety and practical outcomes at the centre of every intervention.</p>
+    </Split>
+    <div class="read stack" style="margin-top:16px">
+      <h2>Prevention and long-term change</h2>
+      <p>Alongside crisis response, OWVU is committed to prevention and long-term change. Drawing on Mwiza's frontline experience, the organisation invests in community education, sensitisation, and policy advocacy to reduce vulnerability before migration occurs. By amplifying migrant voices and challenging the structures that enable exploitation, OWVU works to create safer migration pathways and stronger protections for Ugandan workers at home and abroad.</p>
+      <div class="actions"><a class="btn btn-orange" href="https://www.overseasworkersvoice.org/" rel="noopener">Visit OWVU's website</a></div>
+    </div>
+  </article>
+  <Explore label="Hope Education Project, Uganda" href="/hope-education-project/">
+    <h2>Stopping trafficking upstream</h2>
+    <p>How Mwiza's partnership with the Hope Education Project brings prevention education to Ugandan schools.</p>
+  </Explore>
+</Base>

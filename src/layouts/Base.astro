@@ -1,0 +1,72 @@
+---
+/**
+ * Base document: metadata, self-hosted fonts, skip link, masthead, footer.
+ * Canonical and social URLs always use the production origin (astro.config `site`), never a preview host.
+ */
+import '@fontsource-variable/playfair-display/wght.css';
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import '@fontsource-variable/inter/wght.css';
+import dispLatin from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
+import bodyLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+import defaultSocial from '../assets/mwiza-portrait.jpg';
+import { getImage } from 'astro:assets';
+
+interface Props { title: string; description?: string; noindex?: boolean; ogImage?: ImageMetadata; ogType?: 'website' | 'article'; jsonld?: Record<string, unknown>[] }
+const { title, description = '', noindex = false, ogImage, ogType = 'website', jsonld = [] } = Astro.props;
+const pathname = Astro.url.pathname;
+const origin = (Astro.site ?? new URL('https://mwizamarriam.com')).origin;
+const canonical = origin + pathname;
+const docTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const social = await getImage({ src: ogImage ?? defaultSocial, width: 1200, format: 'jpg' });
+const image = origin + social.src;
+const robots = noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+// One person, one site: the Person record replaces the old Yoast data, which named the stoptraffickingafrica.org subdomain.
+const person = { '@type': 'Person', '@id': origin + '/#mwiza', name: 'Mwiza Marriam', url: origin + '/', image: image,
+  jobTitle: 'Founder and Executive Director, Overseas Workers Voice Uganda',
+  description: site.tagline,
+  worksFor: { '@type': 'NGO', name: 'Overseas Workers Voice Uganda', url: 'https://www.overseasworkersvoice.org/' },
+  alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Cavendish University Uganda' }],
+  award: 'Obama Foundation Leaders Africa 2022',
+  knowsAbout: ['Human trafficking', 'Migrant workers\' rights', 'Safe migration', 'Uganda'] };
+const website = { '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name: site.name, about: { '@id': origin + '/#mwiza' } };
+const graph = { '@context': 'https://schema.org', '@graph': [person, website, ...jsonld] };
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="text-scale" content="scale" />
+  <title>{docTitle}</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={robots} />
+  <meta name="theme-color" content="#2A1A12" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title} />
+  {description && <meta property="og:description" content={description} />}
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={image} />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href={dispLatin} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={bodyLatin} as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+  <script type="speculationrules" set:html={'{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank],[download]"}}]},"eagerness":"moderate"}]}'} />
+  <noscript><style>@media (max-width:900px){.mast .nav{display:block}.mast .menu{display:none}}</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Masthead pathname={pathname} />
+  <main id="main"><slot /></main>
+  <div class="pattern on-ink" aria-hidden="true"></div>
+  <Footer />
+</body>
+</html>
