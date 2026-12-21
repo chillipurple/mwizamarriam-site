@@ -229,7 +229,7 @@ input:user-invalid + .field-error,label:has(input:user-invalid) + .field-error,l
   @media (prefers-reduced-motion:no-preference){
     .journey::after{animation-name:journey-draw;animation-timing-function:linear;animation-fill-mode:both;animation-range:cover 50vh cover calc(100% - 45vh)}
     ol.journey::after{animation-timeline:view()}
-    .journey li{animation-name:journey-in;animation-timing-function:linear;animation-fill-mode:both;animation-range:entry 0% entry 90%}
+    .journey li{animation-name:journey-in;animation-timing-function:linear;animation-fill-mode:both;animation-range:cover 18vh cover 45vh}
     ol.journey li{animation-timeline:view()}
     .journey li:nth-child(odd){--from:-40px}
     .journey li:nth-child(even){--from:40px}
