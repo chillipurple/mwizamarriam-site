@@ -238,3 +238,9 @@ input:user-invalid + .field-error,label:has(input:user-invalid) + .field-error,l
 @keyframes journey-draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes journey-in{from{opacity:0;translate:var(--from,0) 0}to{opacity:1;translate:0 0}}
 @media (max-width:760px){.journey li:nth-child(n){--from:0px}}
+
+/* About: room between the big blocks, and a full-width closing statement */
+.spaced{margin-top:clamp(40px,6vw,80px)}
+@media (min-width:861px){#recognition + .split{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}}
+.closing{margin-top:clamp(48px,7vw,96px);padding-top:clamp(28px,4vw,44px);border-top:3px solid var(--gold);text-align:center}
+.closing p{font:500 clamp(1.3rem,2.2vw,1.75rem)/1.45 var(--disp);max-width:30em;margin-inline:auto;text-wrap:balance}

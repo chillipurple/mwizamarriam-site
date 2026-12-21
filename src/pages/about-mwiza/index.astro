@@ -28,7 +28,7 @@ import dsu from '../../assets/dsu-swearing-in.jpg';
 
     <figure class="band"><Picture src={sofa} alt="Mwiza Marriam seated on a black sofa against a yellow wall" formats={['avif','webp']} widths={[700,1200,1920]} sizes="(max-width:1180px) 100vw, 1180px" loading="lazy" /></figure>
 
-    <section class="stack" aria-labelledby="journey">
+    <section class="stack spaced" aria-labelledby="journey">
       <h2 id="journey" style="text-align:center">Her journey</h2>
       <ol class="journey">
         <li><span class="yr">2010</span><b>O Level</b>Global Harvest Secondary School</li>
@@ -43,14 +43,19 @@ import dsu from '../../assets/dsu-swearing-in.jpg';
       </ol>
     </section>
 
-    <Split src={dsu} alt="Mwiza Marriam at her swearing-in as President of the Diplomatic Students Union, Cavendish University Uganda" flip>
-      <h2>Recognition</h2>
-      <p>In recognition of her leadership and impact, Mwiza was selected as an <a href="https://www.obama.org/programs/leaders/africa/2022/marriam-mwiza/" rel="noopener">Obama Foundation Leader</a> in Africa in 2022, where she undertook advanced leadership training focused on social justice and systemic change.</p>
-      <p>In 2023, she successfully defended an 80-year-old woman facing illegal eviction by land grabbers, reinforcing her commitment to protecting the elderly and marginalised communities.</p>
-      <p>Mwiza's work has continued to gain international attention. In 2025, she featured as a contributor in the BBC documentary <a href="https://www.bbc.co.uk/iplayer/episode/n12t256jg/eye-investigations-death-in-dubai" rel="noopener"><i>Death in Dubai</i></a>, where she helped expose the realities of sex trafficking and migrant worker abuse in the Middle East.</p>
-    </Split>
+    <section class="stack spaced" aria-labelledby="recognition">
+      <h2 id="recognition">Recognition</h2>
+      <div class="split" style="align-items:start">
+        <div class="text">
+          <p>In recognition of her leadership and impact, Mwiza was selected as an <a href="https://www.obama.org/programs/leaders/africa/2022/marriam-mwiza/" rel="noopener">Obama Foundation Leader</a> in Africa in 2022, where she undertook advanced leadership training focused on social justice and systemic change.</p>
+          <p>In 2023, she successfully defended an 80-year-old woman facing illegal eviction by land grabbers, reinforcing her commitment to protecting the elderly and marginalised communities.</p>
+          <p>Mwiza's work has continued to gain international attention. In 2025, she featured as a contributor in the BBC documentary <a href="https://www.bbc.co.uk/iplayer/episode/n12t256jg/eye-investigations-death-in-dubai" rel="noopener"><i>Death in Dubai</i></a>, where she helped expose the realities of sex trafficking and migrant worker abuse in the Middle East.</p>
+        </div>
+        <figure class="photo" style="margin:0"><Picture src={dsu} alt="Mwiza Marriam at her swearing-in as President of the Diplomatic Students Union, Cavendish University Uganda" formats={['avif','webp']} widths={[400,700,1000,1280]} sizes="(max-width:860px) 100vw, 640px" loading="lazy" /></figure>
+      </div>
+    </section>
 
-    <div class="read stack">
+    <div class="closing">
       <p>Today, Mwiza Marriam is widely recognised for her courage, integrity, and relentless pursuit of justice. Through Overseas Workers Voice Uganda, she continues to advocate for survivors, challenge trafficking networks, and amplify the voices of those silenced by exploitation.</p>
     </div>
   </article>

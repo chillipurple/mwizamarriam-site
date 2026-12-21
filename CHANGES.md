@@ -50,3 +50,4 @@ Every other word is carried over as it was. Status: proposed, 21 December 2026.
 - "Her journey" is a centred line that draws itself as you scroll, with entries alternating left and right (one column on phones). Visitors who have reduced motion switched on see it static.
 - Recognition now sits beside the DSU swearing-in photo, followed by the "Today" paragraph.
 - No wording changes beyond the timeline labels already listed.
+- (21 Dec, later) More space above Recognition; heading now sits above the text and photo, which line up at the top. The "Today" paragraph is now a full-width closing statement in larger type under a gold rule. No wording changes.
