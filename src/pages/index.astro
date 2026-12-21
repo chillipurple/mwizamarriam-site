@@ -12,7 +12,7 @@ import press from '../assets/mwiza-press.jpg';
 const updates = (await getCollection('updates', (u) => !u.data.draft && !!u.data.image)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 ---
 <Base title="Mwiza Marriam | Ugandan Anti-Trafficking Activist" description="Ugandan anti-trafficking activist and founder of Overseas Workers Voice Uganda, championing justice for exploited migrant workers and safer migration." ogImage={hero}>
-  <section class="hero"><div class="wrap">
+  <section class="hero"><div class="wrap photo-left">
     <div class="text">
       <p class="kicker">Mwiza Marriam</p>
       <h1>Taking on <span>trafficking</span></h1>
