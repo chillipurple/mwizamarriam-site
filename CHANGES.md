@@ -37,3 +37,9 @@ Every other word is carried over as it was. Status: proposed, 21 December 2026.
 - The Kigali African youth summit: date, her role, which photograph.
 - The photographer's original files for the blue-suit and swearing-in photographs.
 - Which email address the contact form should send to, and whether any @mwizamarriam.com mailbox is in use.
+
+## About page: one timeline (21 Dec 2026, Angus chose this)
+- The separate Education and Leadership lists are now one "Her journey" timeline, oldest first: 2010 O Level, 2018 first case, 2019 OWVU, 2022 Obama, 2025 BBC Death in Dubai, 2025 A Level, 2026 Cavendish, 2026 Lincoln, 2026-2027 DSU President.
+- Removed the "15 years away from formal education" line and its intro sentence. Those years were her OWVU and Obama years, so the gap line was misleading.
+- DSU swearing-in photo sits beside the timeline and stays in view while scrolling on desktop.
+- Still to confirm with Mwiza: Lincoln certificate year. Also: the bio says she dropped out of school after being forced into domestic labour at 17, while the timeline shows O Level in 2010 - check the ages and dates line up.
