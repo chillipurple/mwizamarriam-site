@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Split from '../../components/Split.astro';
 import Explore from '../../components/Explore.astro';
+import { Picture } from 'astro:assets';
 import portrait from '../../assets/mwiza-portrait.jpg';
 import sofa from '../../assets/mwiza-sofa.jpg';
 import dsu from '../../assets/dsu-swearing-in.jpg';
@@ -15,37 +16,39 @@ import dsu from '../../assets/dsu-swearing-in.jpg';
       <p>Her journey into activism is rooted in personal experience. At the age of 17, Mwiza faced family rejection that pushed her into forced domestic labour. For three years, she endured exploitation, trauma, and unpaid work, eventually dropping out of school with nowhere to turn. Rather than allowing these experiences to break her, Mwiza transformed her pain into purpose, committing her life to protecting others from similar abuse.</p>
     </Split>
 
-    <div class="read stack" style="margin-top:24px">
+    <div class="stack" style="margin-top:24px">
       <h2>From one case to a movement</h2>
+      <div class="cols">
       <p>In 2018, Mwiza's activism took a decisive turn when she intervened in the case of a Ugandan girl trafficked to Jordan who was at risk of organ harvesting. Using her own resources, Mwiza coordinated the survivor's return to Uganda within three months. The survivor's testimony exposed the harsh realities of migrant worker exploitation and inspired Mwiza to formalise her advocacy.</p>
       <p>In 2019, she founded and registered <a href="/overseas-workers-voices-uganda/">Overseas Workers Voice Uganda</a>, focusing on human trafficking, migrant worker abuse, and cross-border exploitation. That same year, Mwiza led advocacy efforts in the high-profile case of <a href="https://www.youtube.com/watch?v=_2K0ieJLa-k" rel="noopener">Christine Nambereke</a>, a Ugandan mother of seven who was trafficked to Oman and later murdered by poisoning. The case drew national and international attention, involved senior government officials, and resulted in the arrest and prosecution of the perpetrator. It remains one of Uganda's most significant human trafficking cases and established Mwiza as a leading voice in the fight against trafficking.</p>
       <p>Between 2021 and 2023, Mwiza handled multiple complex cases involving organ trafficking, murder, land grabbing, and violent gender-based crimes. One of her most notable achievements was securing justice for a 16-year-old girl whose hand was amputated by a man who attempted to sexually assault her. Despite efforts by authorities to downplay the crime, Mwiza challenged institutional failures and pursued the case to its conclusion. In 2022, the perpetrator was sentenced to 15 years in prison and ordered to pay UGX 50 million in compensation.</p>
+      </div>
     </div>
 
-    <Split src={sofa} alt="Mwiza Marriam seated, in a red cardigan" flip>
+
+    <figure class="band"><Picture src={sofa} alt="Mwiza Marriam seated on a black sofa against a yellow wall" formats={['avif','webp']} widths={[700,1200,1920]} sizes="(max-width:1180px) 100vw, 1180px" loading="lazy" /></figure>
+
+    <section class="stack" aria-labelledby="journey">
+      <h2 id="journey" style="text-align:center">Her journey</h2>
+      <ol class="journey">
+        <li><span class="yr">2010</span><b>O Level</b>Global Harvest Secondary School</li>
+        <li><span class="yr">2018</span><b>First case</b>Brought home a Ugandan girl trafficked to Jordan</li>
+        <li><span class="yr">2019</span><b>Founder and Executive Director</b>Overseas Workers Voice Uganda</li>
+        <li><span class="yr">2022</span><b>Obama Foundation Leader</b>Leaders Africa</li>
+        <li><span class="yr">2025</span><b>Contributor, BBC <i>Death in Dubai</i></b>Eye Investigations</li>
+        <li><span class="yr">2025</span><b>Back to school: A Level</b>Luzira Secondary School</li>
+        <li><span class="yr">2026</span><b>Bachelor's Degree in International Relations and Diplomatic Studies</b>Cavendish University Uganda (in progress)</li>
+        <li><span class="yr">2026</span><b>Advanced Executive Certificate in Foreign Policy Analysis</b>Lincoln Institute of Diplomacy and International Relations, Pass with Honours</li>
+        <li><span class="yr">2026-2027</span><b>President, Diplomatic Students Union</b>Cavendish University Uganda</li>
+      </ol>
+    </section>
+
+    <Split src={dsu} alt="Mwiza Marriam at her swearing-in as President of the Diplomatic Students Union, Cavendish University Uganda" flip>
       <h2>Recognition</h2>
       <p>In recognition of her leadership and impact, Mwiza was selected as an <a href="https://www.obama.org/programs/leaders/africa/2022/marriam-mwiza/" rel="noopener">Obama Foundation Leader</a> in Africa in 2022, where she undertook advanced leadership training focused on social justice and systemic change.</p>
       <p>In 2023, she successfully defended an 80-year-old woman facing illegal eviction by land grabbers, reinforcing her commitment to protecting the elderly and marginalised communities.</p>
       <p>Mwiza's work has continued to gain international attention. In 2025, she featured as a contributor in the BBC documentary <a href="https://www.bbc.co.uk/iplayer/episode/n12t256jg/eye-investigations-death-in-dubai" rel="noopener"><i>Death in Dubai</i></a>, where she helped expose the realities of sex trafficking and migrant worker abuse in the Middle East.</p>
     </Split>
-
-    <div class="split" style="margin-top:24px;align-items:start">
-      <figure style="margin:0;position:sticky;top:96px"><img src={dsu.src} width={dsu.width} height={dsu.height} alt="Mwiza Marriam at her swearing-in as President of the Diplomatic Students Union, Cavendish University Uganda" style="border-radius:var(--radius)" loading="lazy" /></figure>
-      <div class="stack">
-        <h2>Her journey</h2>
-        <ol class="timeline">
-          <li><span class="yr">2010</span><b>O Level</b>Global Harvest Secondary School</li>
-          <li><span class="yr">2018</span><b>First case</b>Brought home a Ugandan girl trafficked to Jordan</li>
-          <li><span class="yr">2019</span><b>Founder and Executive Director</b>Overseas Workers Voice Uganda</li>
-          <li><span class="yr">2022</span><b>Obama Foundation Leader</b>Leaders Africa</li>
-          <li><span class="yr">2025</span><b>Contributor, BBC <i>Death in Dubai</i></b>Eye Investigations</li>
-          <li><span class="yr">2025</span><b>Back to school: A Level</b>Luzira Secondary School</li>
-          <li><span class="yr">2026</span><b>Bachelor's Degree in International Relations and Diplomatic Studies</b>Cavendish University Uganda (in progress)</li>
-          <li><span class="yr">2026</span><b>Advanced Executive Certificate in Foreign Policy Analysis</b>Lincoln Institute of Diplomacy and International Relations, Pass with Honours</li>
-          <li><span class="yr">2026-2027</span><b>President, Diplomatic Students Union</b>Cavendish University Uganda</li>
-        </ol>
-      </div>
-    </div>
 
     <div class="read stack">
       <p>Today, Mwiza Marriam is widely recognised for her courage, integrity, and relentless pursuit of justice. Through Overseas Workers Voice Uganda, she continues to advocate for survivors, challenge trafficking networks, and amplify the voices of those silenced by exploitation.</p>

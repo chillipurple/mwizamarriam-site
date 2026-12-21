@@ -43,3 +43,10 @@ Every other word is carried over as it was. Status: proposed, 21 December 2026.
 - Removed the "15 years away from formal education" line and its intro sentence. Those years were her OWVU and Obama years, so the gap line was misleading.
 - DSU swearing-in photo sits beside the timeline and stays in view while scrolling on desktop.
 - Still to confirm with Mwiza: Lincoln certificate year. Also: the bio says she dropped out of school after being forced into domestic labour at 17, while the timeline shows O Level in 2010 - check the ages and dates line up.
+
+## About page: new layout (21 Dec 2026, from Angus's notes; not yet pushed)
+- "From one case to a movement" now runs across the full page in two columns.
+- The yellow sofa photo is a full-width band beneath it.
+- "Her journey" is a centred line that draws itself as you scroll, with entries alternating left and right (one column on phones). Visitors who have reduced motion switched on see it static.
+- Recognition now sits beside the DSU swearing-in photo, followed by the "Today" paragraph.
+- No wording changes beyond the timeline labels already listed.
