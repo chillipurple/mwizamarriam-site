@@ -1,7 +1,7 @@
 ---
 title: "Advanced Executive Certificate in Foreign Policy Analysis, with honours"
-date: 2026-12-20
-dateLabel: "December 2026"
+date: 2026-08-01
+dateLabel: "August 2026"
 summary: "Mwiza graduates from the Lincoln Institute of Diplomacy and International Relations, Pass with Honours."
 image: ../../assets/mwiza-portrait.jpg
 imageAlt: "Mwiza Marriam"
