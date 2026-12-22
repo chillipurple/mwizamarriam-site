@@ -53,3 +53,4 @@ Every other word is carried over as it was. Status: proposed, 21 December 2026.
 - (21 Dec, later) More space above Recognition; heading now sits above the text and photo, which line up at the top. The "Today" paragraph is now a full-width closing statement in larger type under a gold rule. No wording changes.
 - (21 Dec) OWVU page: "Prevention and long-term change" now runs the full width of the page. No wording changes.
 - (22 Dec) Lincoln certificate dated August 2026 (Mwiza's correction), on the About timeline and the Updates page.
+- (22 Dec) Web3Forms access key added; contact form live.
